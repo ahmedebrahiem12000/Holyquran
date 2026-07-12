@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "HolyQuran"
+version = "1.0.0"
+id = "artifacts/holyquran"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24342
+
+[services.development]
+run = "pnpm --filter @workspace/holyquran run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/holyquran", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/holyquran/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24342"
+BASE_PATH = "/"
